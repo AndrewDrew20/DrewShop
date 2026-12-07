@@ -18,7 +18,7 @@ const AdminRoute = ({ children }) => {
         });
         const data = await res.json();
         setRole(data.role);
-      } catch (err) {
+      } catch {
         setRole('user');
       } finally {
         setChecking(false);
