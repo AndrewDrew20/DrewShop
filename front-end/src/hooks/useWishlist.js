@@ -9,10 +9,12 @@ export const useWishlist = () => {
     return JSON.parse(localStorage.getItem(key) || '[]');
   });
 
-  useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem(key) || '[]');
-    setItems(stored);
-  }, [key]);
+  // Re-cargar cuando cambia el usuario (ajuste durante el render, sin useEffect)
+  const [prevKey, setPrevKey] = useState(key);
+  if (key !== prevKey) {
+    setPrevKey(key);
+    setItems(JSON.parse(localStorage.getItem(key) || '[]'));
+  }
 
   // Mantener sincronizado entre pestañas / componentes que disparen 'storage'
   useEffect(() => {

@@ -9,11 +9,12 @@ export const useCart = () => {
     return JSON.parse(localStorage.getItem(cartKey) || '[]');
   });
 
-  // Re-cargar cuando cambia el usuario
-  useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem(cartKey) || '[]');
-    setCart(stored);
-  }, [cartKey]);
+  // Re-cargar cuando cambia el usuario (ajuste durante el render, sin useEffect)
+  const [prevCartKey, setPrevCartKey] = useState(cartKey);
+  if (cartKey !== prevCartKey) {
+    setPrevCartKey(cartKey);
+    setCart(JSON.parse(localStorage.getItem(cartKey) || '[]'));
+  }
 
   // Mantener sincronizado entre componentes / pestañas que disparen 'storage'.
   // Sin esto, el badge del Header no se entera cuando addToCart corre desde

@@ -2,10 +2,9 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth0 } from '@auth0/auth0-react'
 import { FaStar, FaRegHeart, FaHeart } from 'react-icons/fa'
-import { MdAddShoppingCart, MdOutlineRemoveRedEye } from 'react-icons/md'
+import { MdOutlineRemoveRedEye } from 'react-icons/md'
 import 'aos/dist/aos.css';
 import AOS from 'aos';
-import { useCart } from '../hooks/useCart';
 import { useWishlist } from '../hooks/useWishlist';
 import { useCategories } from '../hooks/useCategories';
 import { formatPrice } from '../utils/format';
@@ -16,7 +15,6 @@ const PRODUCTS_API = `${API_URL}/products`;
 export const Productsgrid = () => {
   const navigate = useNavigate();
   const { isAuthenticated, loginWithRedirect } = useAuth0();
-  const { addToCart } = useCart();
   const { has: inWishlist, toggle: toggleWishlist } = useWishlist();
   const { categories } = useCategories();
   const [products, setProducts] = useState([]);
@@ -41,15 +39,6 @@ export const Productsgrid = () => {
   useEffect(() => {
     if (!loading && products.length > 0) AOS.refresh();
   }, [loading, products.length]);
-
-  const requireAuth = (action) => {
-    if (!isAuthenticated) {
-      loginWithRedirect({ appState: { returnTo: window.location.pathname + window.location.search } });
-      return false;
-    }
-    action();
-    return true;
-  };
 
   return (
     <div id='products' className='w-full lg:px-20 px-5 py-[80px] bg-gray-100 flex flex-col justify-center items-center gap-4'>
