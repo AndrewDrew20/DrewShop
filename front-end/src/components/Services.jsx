@@ -25,22 +25,22 @@ export const Services = () => {
         <div data-aos="zoom-in" data-aos-delay="100" className='flex flex-col justify-center items-center gap-2'>
           <img src={shipping} alt="" className='mb-[20px] w-[60px]' />
           <h1 className='text-xl text-black font-semibold'>Shipping</h1>
-          <p className='text-[17px] text-gray-500'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum aut distinctio de?</p>
+          <p className='text-[17px] text-gray-500'>Fast delivery to your door. Track your order every step of the way.</p>
         </div>
         <div data-aos="zoom-in" data-aos-delay="100" className='flex flex-col justify-center items-center gap-2'>
           <img src={payment} alt="" className='mb-[20px] w-[60px]' />
           <h1 className='text-xl text-black font-semibold'>100% Secure</h1>
-          <p className='text-[17px] text-gray-500'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum aut distinctio de?</p>
+          <p className='text-[17px] text-gray-500'>Pay safely. Your card details are always protected.</p>
         </div>
         <div data-aos="zoom-in" data-aos-delay="100" className='flex flex-col justify-center items-center gap-2'>
           <img src={refund} alt="" className='mb-[20px] w-[60px]' />
           <h1 className='text-xl text-black font-semibold'>Easy Returns</h1>
-          <p className='text-[17px] text-gray-500'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum aut distinctio de?</p>
+          <p className='text-[17px] text-gray-500'>Changed your mind? Send it back within 30 days, no questions asked.</p>
         </div>
         <div data-aos="zoom-in" data-aos-delay="100" className='flex flex-col justify-center items-center gap-2'>
           <img src={gift} alt="" className='mb-[20px] w-[60px]' />
           <h1 className='text-xl text-black font-semibold'>Gifts</h1>
-          <p className='text-[17px] text-gray-500'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum aut distinctio de?</p>
+          <p className='text-[17px] text-gray-500'>Add gift wrapping and a personal note to any order.</p>
         </div>
     </div>
   )

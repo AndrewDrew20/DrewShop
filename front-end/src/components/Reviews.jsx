@@ -64,8 +64,8 @@ export const Reviews = () => {
             {
               reviewdata.map((item,index)=>{
                 return(
-                  <div>
-                    <div key={index} className='w-full flex flex-col justify-center items-center gap-4 lg:p-10 p-3'>
+                  <div key={index}>
+                    <div className='w-full flex flex-col justify-center items-center gap-4 lg:p-10 p-3'>
                       <img src={item.img} className='rounded-full w-[100px] m-auto' alt="" />
                       <div className='flex justify-center items-center gap-1'>
                         <FaStar className='text-secondary'/>
