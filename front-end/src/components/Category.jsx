@@ -4,9 +4,13 @@ import 'aos/dist/aos.css';
 import AOS from 'aos';
 import { useCategories } from '../hooks/useCategories';
 
-const ashleyImages = Object.values(
-  import.meta.glob('../FotosAshleyweb/*.jpeg', { eager: true, query: '?url', import: 'default' })
-);
+import jaguar from '../FotosAshleyweb/jaguar-jungle-illustration.jpeg'
+import toucan from '../FotosAshleyweb/toucan-jungle-illustration.jpeg'
+import seaTurtle from '../FotosAshleyweb/sea-turtle-illustration.jpeg'
+import sloth from '../FotosAshleyweb/sloth-jungle-illustration.jpeg'
+import jungleCollage from '../FotosAshleyweb/jungle-illustrations-collage.jpeg'
+
+const categoryImages = [jaguar, toucan, seaTurtle, sloth, jungleCollage];
 
 export const Category = () => {
   const navigate = useNavigate();
@@ -17,10 +21,7 @@ export const Category = () => {
     AOS.refresh();
   }, []);
 
-  // Reservar un offset para no chocar con las imágenes de "Trending products"
-  const PRODUCT_GRID_SIZE = 8;
-  const imageFor = (index) =>
-    ashleyImages[(PRODUCT_GRID_SIZE + index) % ashleyImages.length];
+  const imageFor = (index) => categoryImages[index % categoryImages.length];
 
   const display = (categories || []).slice(0, 5);
   const goToCategory = (id) => navigate(`/products?category=${encodeURIComponent(id)}`);
