@@ -32,10 +32,7 @@ export const Productsgrid = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  // El wrapper de las tarjetas tiene data-aos="zoom-in", pero recién entra al
-  // DOM cuando termina el fetch. Si AOS ya hizo su scan inicial mientras
-  // estaba el spinner, el wrapper queda en opacity:0 y no ves nada. Forzar
-  // refresh cuando el grid aparece arregla el render intermitente.
+
   useEffect(() => {
     if (!loading && products.length > 0) AOS.refresh();
   }, [loading, products.length]);
