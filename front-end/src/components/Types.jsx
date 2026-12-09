@@ -3,9 +3,9 @@ import 'aos/dist/aos.css';
 import AOS from 'aos';
 import { useEffect } from 'react';
 
-import banner1 from '../FotosAshleyweb/WhatsApp Image 2026-04-21 at 8.07.22 PM.jpeg'
-import banner2 from '../FotosAshleyweb/WhatsApp Image 2026-04-21 at 8.08.41 PM.jpeg'
-import banner3 from '../FotosAshleyweb/WhatsApp Image 2026-04-21 at 8.13.59 PM.jpeg'
+import banner1 from '../FotosAshleyweb/daisy-field-digital.jpeg'
+import banner2 from '../FotosAshleyweb/family-reunion-costa-rica-poster.jpeg'
+import banner3 from '../FotosAshleyweb/snowy-cabin-wood-slice-small.jpeg'
 
 
 export const Types = () => {

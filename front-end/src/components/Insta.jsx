@@ -2,9 +2,14 @@ import React, { useEffect } from 'react'
 import 'aos/dist/aos.css';
 import AOS from 'aos';
 
-const ashleyImages = Object.values(
-  import.meta.glob('../FotosAshleyweb/*.jpeg', { eager: true, query: '?url', import: 'default' })
-);
+import bridgeSunset from '../FotosAshleyweb/bridge-sunset-framed.jpeg'
+import townStreet from '../FotosAshleyweb/town-street-railway.jpeg'
+import autumnWaterfall from '../FotosAshleyweb/autumn-waterfall-on-easel.jpeg'
+import lakesideBoats from '../FotosAshleyweb/lakeside-village-boats.jpeg'
+import lakesideHouses from '../FotosAshleyweb/lakeside-village-houses.jpeg'
+import autumnRiver from '../FotosAshleyweb/autumn-mountain-river-on-easel.jpeg'
+
+const photos = [bridgeSunset, townStreet, autumnWaterfall, lakesideBoats, lakesideHouses, autumnRiver];
 
 export const Insta = () => {
 
@@ -12,8 +17,6 @@ export const Insta = () => {
     AOS.init({ offset: 100, duration: 500, easing: 'ease-in-out' });
     AOS.refresh();
   }, []);
-
-  const photos = ashleyImages.slice(19, 25);
 
   return (
     <div className='w-full lg:px-20 px-5 py-[80px] bg-white flex flex-col justify-center items-center gap-4'>
